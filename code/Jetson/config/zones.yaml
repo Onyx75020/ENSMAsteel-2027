@@ -1,0 +1,7 @@
+# Géométrie du plateau 2027 (repère centre table, mm). À recopier du plan officiel.
+throne_rooms: []
+castle_courtyards: []
+walls: []        # rectangles 150 x 400
+towers: []       # cercles Ø200
+moats: []
+quarries: []     # 3 pierres debout chacune
