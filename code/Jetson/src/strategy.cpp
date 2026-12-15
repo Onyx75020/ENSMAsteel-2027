@@ -1,6 +1,33 @@
 #include "strategy.hpp"
 
+#include <sstream>
+
+// remplacement de scenario.json
 namespace ens {
+
+std::optional<Command> parseMacro(const std::string& line) {
+    std::istringstream in(line);
+    std::string name;
+    in >> name;
+
+    Command cmd;
+    if (name == "GOTO") cmd.type = CommandType::Goto;
+    else if (name == "MOVE") cmd.type = CommandType::Move;
+    else if (name == "ROTATE") cmd.type = CommandType::Rotate;
+    else if (name == "STOP") cmd.type = CommandType::Stop;
+    else if (name == "GRAB") cmd.type = CommandType::Grab;
+    else if (name == "RELEASE") cmd.type = CommandType::Release;
+    else if (name == "LIFT") cmd.type = CommandType::Lift;
+    else if (name == "HOME") cmd.type = CommandType::Home;
+
+    else return std::nullopt;
+
+    double value;
+    while (in >> value) {
+        cmd.args.push_back(value);
+    }
+    return cmd;
+}
 
 const char* toString(Phase phase) {
     switch (phase) {

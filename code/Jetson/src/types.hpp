@@ -42,8 +42,11 @@ struct LidarScan {
 
 // ----- Cartes (robot_link)
 enum class CommandType {
-    Stop, Goto, Rotate, SetSpeedLimit,          // carte base
-    PickStone, ReleaseStone, Lift, LaunchBalls,  // carte actionneurs mère
+    // carte base
+    Goto, GotoFwd, Move, Rotate, SetSpeed, SetPose, Stop,
+    // carte actionneurs mère
+    Grab, Release, Lift, Tilt, GraalTake, GraalPlace, Launch, Home,
+    // interne
     Heartbeat
 };
 
