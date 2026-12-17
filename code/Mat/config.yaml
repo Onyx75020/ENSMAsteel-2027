@@ -1,0 +1,29 @@
+# Réglages du mât (RPi). Unités dans les noms.
+camera:
+  width: 1456
+  height: 1088
+  exposure_us: 2000          # court : pas de flou sur un robot en mouvement
+  calibration_path: calibration.npz
+
+aruco:
+  dictionary: DICT_4X4_50
+  table_ids: [20, 21, 22, 23]
+  table_corners_mm:          # position des 4 tags de mapping (repère centre table)
+    20: [0, 0]
+    21: [0, 0]
+    22: [0, 0]
+    23: [0, 0]
+  our_ids: []
+  opponent_ids: []
+  stone_id: 13
+  tag_height_mm:             # hauteur du tag au-dessus de la table (correction de parallaxe)
+    robot: 0
+    stone_lying: 110
+
+network:
+  jetson_ip: 192.168.4.2
+  jetson_port: 5005
+  rate_hz: 15
+
+debug:
+  stream: false              # flux debug à la demande, coupé en match

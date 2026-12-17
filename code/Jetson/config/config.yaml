@@ -1,0 +1,108 @@
+# ENSMASTEEL 2027 · TOUS les réglages du Jetson.
+# Ce fichier n'est jamais modifié par le code. Unités dans les noms.
+# Valeurs = placeholders à régler pendant les sessions.
+
+log:
+  global_level: DEBUG        # SPAM, DEBUG, INFO, WARN, ERROR
+  file: true
+  dir: logs
+  levels:                    # surcharge par module
+    robot_link: DEBUG
+    vision_link: INFO
+    lidar: INFO
+    world: INFO
+    nav: INFO
+    tasks: DEBUG
+    strategy: DEBUG
+    safety: WARN
+
+main_loop:
+  rate_hz: 20
+
+watchdog:
+  check_period_s: 0.5
+  max_silence_s: 1.0         # un thread sans heartbeat depuis ce délai = mort
+
+robot_link:
+  base_port: /dev/ttyACM0
+  actuator_port: /dev/ttyACM1
+  baudrate: 115200
+  heartbeat_period_ms: 100
+  link_timeout_ms: 300       # même valeur que le deadman de la carte base
+  command_timeout_ms: 500
+  max_retries: 3
+
+vision_link:
+  listen_port: 5005
+  max_packet_age_ms: 200
+  lost_after_ms: 1000
+
+lidar:
+  port: /dev/ttyACM2
+  baudrate: 115200
+  lost_after_ms: 300
+
+table:
+  x_min_mm: -1500
+  x_max_mm: 1500
+  y_min_mm: -1000
+  y_max_mm: 1000
+  zones_path: config/zones.yaml
+
+aruco:
+  table_ids: [20, 21, 22, 23]
+  our_ids: []                # à définir
+  opponent_ids: []           # à définir
+  stone_id: 13
+
+match:
+  duration_s: 100
+  attack_phase_start_s: 85
+  return_margin_s: 10        # temps réservé pour rentrer en salle du trône
+
+robot:
+  radius_mm: 200
+  max_stones_carried: 3
+  v_max_mm_s: 500
+  w_max_rad_s: 3.0
+
+world:
+  object_stale_s: 2.0
+  stone_association_mm: 80
+  vision_weight: 0.2         # poids du recalage mât dans le filtre complémentaire
+
+nav:
+  grid_resolution_mm: 20
+  inflation_mm: 50
+  opponent_radius_mm: 250
+  lookahead_s: 1.0
+  replan_period_s: 0.5
+
+safety:
+  stop_distance_mm: 150
+  slow_distance_mm: 350
+  table_margin_mm: 30
+
+tasks:
+  goto_tolerance_mm: 15
+  goto_tolerance_rad: 0.05
+  default_timeout_s: 8.0
+  max_retries: 2
+
+strategy:
+  plan_path: config/plan_default.yaml
+
+score:                       # p1..p11, à remplir à la sortie de l'équilibrage
+  stone: 0
+  wall: 0
+  tower: 0
+  gate: 0
+  graal_in_castle: 0
+  graal_per_level: 0
+  return_partial: 0
+  return_full: 0
+  ball_in_castle: 0
+
+recorder:
+  enabled: true
+  dir: logs
